@@ -1,0 +1,8 @@
+2026-12-02 09:46:31,826 ERROR Training failed: The bounded research experiment requires batch size 4.
+Traceback (most recent call last):
+  File "A:\glowlogics p3\RadiaSense\backend\app\ml\training.py", line 1737, in main
+    result = run_research_experiment(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "A:\glowlogics p3\RadiaSense\backend\app\ml\training.py", line 1356, in run_research_experiment
+    raise TrainingError("The bounded research experiment requires batch size 4.")
+TrainingError: The bounded research experiment requires batch size 4.

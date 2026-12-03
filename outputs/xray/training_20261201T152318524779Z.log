@@ -1,0 +1,4 @@
+2026-12-01 20:54:14,075 INFO Starting CPU DenseNet121 training: 1000 train images, 250 validation images, 1 epochs, batch size 4, learning rate 0.0001, seed 42.
+2026-12-01 21:00:59,254 INFO Epoch 1/1 - training loss: 0.231940 - validation loss: 0.153264
+2026-12-01 21:00:59,842 INFO Training completed. Checkpoint: A:\RadiaSense_Data\models\xray\densenet121_20261201T152413939390Z.pth
+2026-12-01 21:00:59,845 INFO Evaluation metrics saved to A:\RadiaSense_Data\outputs\xray\metrics_20261201T152413939390Z.json

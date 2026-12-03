@@ -1,0 +1,153 @@
+{
+  "status": "completed",
+  "model_name": "DenseNet121",
+  "modality": "xray",
+  "device": "cpu",
+  "dataset_dir": "A:\\RadiaSense_Data\\datasets\\xray",
+  "train_samples": 1000,
+  "validation_samples": 250,
+  "epochs": 1,
+  "batch_size": 4,
+  "learning_rate": 0.0001,
+  "seed": 42,
+  "image_size": [
+    224,
+    224
+  ],
+  "num_workers": 0,
+  "checkpoint": "A:\\RadiaSense_Data\\models\\xray\\densenet121_20261201T152413939390Z.pth",
+  "elapsed_seconds": 405.75,
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": 0.23193977373838426,
+      "validation_loss": 0.1532638945877552
+    }
+  ],
+  "evaluation": {
+    "sample_count": 250,
+    "loss": 0.1532638945877552,
+    "threshold": 0.5,
+    "per_class": {
+      "Atelectasis": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.6434386973180076,
+        "accuracy": 0.928,
+        "positive_support": 18
+      },
+      "Cardiomegaly": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.8124156545209177,
+        "accuracy": 0.988,
+        "positive_support": 3
+      },
+      "Effusion": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.6951754385964912,
+        "accuracy": 0.912,
+        "positive_support": 22
+      },
+      "Infiltration": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.6543930003645644,
+        "accuracy": 0.844,
+        "positive_support": 39
+      },
+      "Mass": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.6656162464985994,
+        "accuracy": 0.952,
+        "positive_support": 12
+      },
+      "Nodule": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.3645833333333333,
+        "accuracy": 0.96,
+        "positive_support": 10
+      },
+      "Pneumonia": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.5006747638326585,
+        "accuracy": 0.988,
+        "positive_support": 3
+      },
+      "Pneumothorax": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.4897959183673469,
+        "accuracy": 0.98,
+        "positive_support": 5
+      },
+      "Consolidation": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.4963265306122449,
+        "accuracy": 0.98,
+        "positive_support": 5
+      },
+      "Edema": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.8861226371599815,
+        "accuracy": 0.964,
+        "positive_support": 9
+      },
+      "Emphysema": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.6595918367346939,
+        "accuracy": 0.98,
+        "positive_support": 5
+      },
+      "Fibrosis": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.2773224043715847,
+        "accuracy": 0.976,
+        "positive_support": 6
+      },
+      "Pleural Thickening": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "auc": 0.37601626016260165,
+        "accuracy": 0.984,
+        "positive_support": 4
+      },
+      "Hernia": {
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "auc": null,
+        "accuracy": 1.0,
+        "positive_support": 0
+      }
+    },
+    "macro_average": {
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "auc": 0.5785748247594635,
+      "accuracy": 0.9597142857142859
+    }
+  }
+}

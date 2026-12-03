@@ -1,0 +1,5 @@
+2026-12-02 09:47:34,402 INFO Starting patient-separated CPU research run: train=2000, model-validation=300, calibration=300, epochs=2, batch=4, learning rate=0.0001, seed=42.
+2026-12-02 09:57:37,703 INFO Epoch 1/2 - training loss: 0.718022 - model-validation loss: 0.788768
+2026-12-02 10:07:13,976 INFO Epoch 2/2 - training loss: 0.686247 - model-validation loss: 0.771154
+2026-12-02 10:07:40,831 INFO Best checkpoint frozen at epoch 2: A:\RadiaSense_Data\models\xray\densenet121_best_20261202T041734237298Z.pth
+2026-12-02 10:44:17,181 INFO Single official test evaluation completed: 25596 images, 2188.88 seconds. Reports: A:\RadiaSense_Data\outputs\xray\test_metrics_20261202T041734237298Z.json, A:\RadiaSense_Data\outputs\xray\test_metrics_20261202T041734237298Z.csv

@@ -1,0 +1,11 @@
+2026-12-01 19:25:22,949 ERROR Training failed: Missing A:\RadiaSense_Data\datasets\labels.csv. Add a local labels.csv; datasets are never downloaded.
+Traceback (most recent call last):
+  File "A:\glowlogics p3\RadiaSense\backend\app\ml\training.py", line 454, in main
+    result = run_training(
+             ^^^^^^^^^^^^^
+  File "A:\glowlogics p3\RadiaSense\backend\app\ml\training.py", line 335, in run_training
+    splits = load_manifest(dataset_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "A:\glowlogics p3\RadiaSense\backend\app\ml\training.py", line 65, in load_manifest
+    raise TrainingError(
+TrainingError: Missing A:\RadiaSense_Data\datasets\labels.csv. Add a local labels.csv; datasets are never downloaded.
