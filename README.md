@@ -1,125 +1,194 @@
+<div align="center">
+
 # RadiaSense
 ### Explainable AI-Powered Diagnostic Imaging Research Assistant
 
-RadiaSense is a research-oriented medical imaging application for experimenting with AI-assisted analysis of **chest X-ray** and **brain MRI** images. It combines a React web workspace, FastAPI backend, machine-learning inference components, scan-history management, report workflows, and Grad-CAM-based visual explainability.
+**Explore medical-imaging AI. Inspect model outputs. Understand model activations.**
 
-> **Research-use disclaimer:** RadiaSense is an academic/research prototype, not a medical device. Predictions and visual explanations are experimental and may be inaccurate. Do not use them for diagnosis, treatment, triage, or clinical decisions. All outputs require review by a qualified medical professional. A Grad-CAM overlay indicates model activation; it does not confirm a disease or establish causation.
+<p>
+  <img src="docs/images/dashboard-overview.webp" alt="RadiaSense research dashboard" width="900">
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11">
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React">
+  <img src="https://img.shields.io/badge/TypeScript-Frontend-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/PyTorch-ML-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch">
+  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
+</p>
+
+<p>
+  <a href="#overview">Overview</a> •
+  <a href="#features">Features</a> •
+  <a href="#screenshots">Screenshots</a> •
+  <a href="#getting-started">Get Started</a> •
+  <a href="#models--datasets">Models</a> •
+  <a href="#explainability">Explainability</a>
+</p>
+
+</div>
+
+> [!WARNING]
+> **Research prototype only — not for clinical use.** RadiaSense has not been clinically validated and is not a medical device. Predictions and visual explanations may be inaccurate. They must not be used for diagnosis, treatment, triage, or clinical decisions. All outputs require review by a qualified medical professional. Grad-CAM highlights model activation; it does not confirm disease or establish causation.
 
 ---
 
-## Contents
-- [Project overview](#project-overview)
-- [Application screenshots](#application-screenshots)
-- [Features](#features)
-- [Technology stack](#technology-stack)
-- [Architecture](#architecture)
-- [Project structure](#project-structure)
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Run the application](#run-the-application)
-- [Using RadiaSense](#using-radiasense)
-- [Models and datasets](#models-and-datasets)
-- [Explainability](#explainability)
-- [API documentation](#api-documentation)
-- [Testing](#testing)
-- [Security and data handling](#security-and-data-handling)
-- [Known limitations](#known-limitations)
-- [Future improvements](#future-improvements)
-- [Contributing](#contributing)
-- [License](#license)
+## <a id="overview"></a>01 · Overview
 
-## Project overview
+RadiaSense is a research-oriented medical-imaging application for experimenting with AI-assisted analysis of **chest X-ray** and **brain MRI** images. It brings image upload, modality-specific inference components, scan-history management, report workflows, and Grad-CAM visual explainability into one web workspace.
 
-RadiaSense provides a research workspace to upload imaging studies, route them through modality-specific machine-learning components, review stored scans, generate reports, and inspect visual model-activation overlays.
+The application is designed to support academic exploration of machine learning and explainable AI—not to replace radiologists or other healthcare professionals.
 
-| Modality | Research task | Model implementation | Status |
+| Imaging modality | Research task | Model implementation | Current project status |
 |---|---|---|---|
-| Chest X-ray | Multi-label prediction across 14 labels | DenseNet121 | Experimental checkpoint and inference pipeline are present |
-| Brain MRI | Four-class image classification | ResNet18 | MRI model/training components are implemented; verify that a trained checkpoint has been installed and activated before expecting real MRI inference |
+| **Chest X-ray** | Multi-label prediction across 14 labels | DenseNet121 | Experimental checkpoint and inference pipeline are present |
+| **Brain MRI** | Four-class image classification | ResNet18 | Model/training components are implemented; a trained and activated checkpoint must be verified before real MRI inference |
 
-The application supports research experimentation and software demonstrations. It has not been clinically validated.
+## <a id="features"></a>02 · Core capabilities
 
-## Application screenshots
+<table>
+<tr>
+<td width="50%" valign="top">
 
-The screenshots below are from the local RadiaSense interface. Counts and report totals are records from the captured development session, not model-performance metrics.
+### <img src="https://img.shields.io/badge/01-Workspace-0D6E75?style=flat-square" alt="01"> Research dashboard
+Workspace overview with scan summaries, modality distribution, and recent activity.
 
-### Dashboard
-![RadiaSense dashboard](docs/images/dashboard-overview.webp)
+### <img src="https://img.shields.io/badge/02-Imaging-0D6E75?style=flat-square" alt="02"> Scan upload
+Upload workflow with modality selection, file validation, and optional pseudonymous reference.
 
-### Recent scan activity and modality distribution
-![Recent activity and modality distribution](docs/images/dashboard-activity-and-modality.webp)
+### <img src="https://img.shields.io/badge/03-Models-0D6E75?style=flat-square" alt="03"> AI model workflows
+Separate X-ray and MRI inference components, subject to model/checkpoint availability.
 
-### New scan upload
-![New scan upload](docs/images/new-scan-upload.webp)
+</td>
+<td width="50%" valign="top">
 
-The upload workflow allows modality selection and an optional pseudonymous reference. Do not upload direct patient identifiers.
+### <img src="https://img.shields.io/badge/04-History-0D6E75?style=flat-square" alt="04"> Scan history
+Search and review stored imaging records with modality and status filters.
 
-### Scan history
-![Scan history](docs/images/scan-history.webp)
+### <img src="https://img.shields.io/badge/05-XAI-0D6E75?style=flat-square" alt="05"> Grad-CAM explainability
+Visualize model activation overlays for supported active model architectures.
 
-### Reports
-![Reports workspace](docs/images/reports.webp)
+### <img src="https://img.shields.io/badge/06-Reports-0D6E75?style=flat-square" alt="06"> Reports and profile
+Report listing/preview workflows and authenticated user profile.
 
-### Explainability — Grad-CAM
-![Grad-CAM explainability result](docs/images/explainability-gradcam.webp)
+</td>
+</tr>
+</table>
 
-The captured example displays an X-ray image and its generated DenseNet121 Grad-CAM overlay. The interface notes that the current API returns a combined overlay rather than a separate raw heatmap or structured target-class field.
+Feature availability depends on backend configuration, database state, image availability, and the relevant active model checkpoint.
 
-### User profile
-![User profile](docs/images/user-profile.webp)
+## <a id="screenshots"></a>03 · Application preview
 
-## Features
+The screenshots below are captured from the local development application. Dashboard totals and report counts represent records in that development session; they are **not model-performance metrics**.
 
-- Research dashboard with workspace-level scan and report summaries.
-- Imaging upload workflow with modality selection and file validation.
-- Experimental DenseNet121 chest X-ray inference with 14 output labels.
-- ResNet18-based MRI model and training components for four configured classes.
-- Scan history with search, modality/status filtering, and record access.
-- Grad-CAM visualization for supported active model architectures.
-- Report listing, preview, and PDF-generation workflow where configured.
-- Authentication and user profile pages.
-- Separate X-ray and MRI model directories/manifests.
+<details open>
+<summary><strong>Research dashboard</strong></summary>
+<br>
+<p align="center">
+  <img src="docs/images/dashboard-overview.webp" alt="RadiaSense dashboard overview" width="100%">
+</p>
+<p align="center"><sub>Workspace overview, scan summaries, recent activity and modality insights.</sub></p>
+</details>
 
-Feature availability depends on backend configuration, data, model checkpoint, and database state.
+<details>
+<summary><strong>Recent scan activity and modality distribution</strong></summary>
+<br>
+<p align="center">
+  <img src="docs/images/dashboard-activity-and-modality.webp" alt="Recent scan activity and modality distribution" width="100%">
+</p>
+</details>
 
-## Technology stack
+<details>
+<summary><strong>New scan upload</strong></summary>
+<br>
+<p align="center">
+  <img src="docs/images/new-scan-upload.webp" alt="New scan upload workflow" width="100%">
+</p>
+<p align="center"><sub>Select the imaging modality and provide a pseudonymous reference when needed. Do not upload direct patient identifiers.</sub></p>
+</details>
 
-| Layer | Technologies |
+<details>
+<summary><strong>Scan history</strong></summary>
+<br>
+<p align="center">
+  <img src="docs/images/scan-history.webp" alt="RadiaSense scan history" width="100%">
+</p>
+</details>
+
+<details>
+<summary><strong>Reports workspace</strong></summary>
+<br>
+<p align="center">
+  <img src="docs/images/reports.webp" alt="RadiaSense reports workspace" width="100%">
+</p>
+</details>
+
+<details open>
+<summary><strong>Explainability — Grad-CAM</strong></summary>
+<br>
+<p align="center">
+  <img src="docs/images/explainability-gradcam.webp" alt="Original chest X-ray and generated Grad-CAM overlay" width="100%">
+</p>
+<p align="center"><sub>Original image alongside a generated activation overlay. The current API response shown in this capture is a combined overlay, not a separately exposed raw heatmap or structured target-class field.</sub></p>
+</details>
+
+<details>
+<summary><strong>User profile</strong></summary>
+<br>
+<p align="center">
+  <img src="docs/images/user-profile.webp" alt="RadiaSense user profile" width="100%">
+</p>
+</details>
+
+## 04 · Technology stack
+
+| Component | Technology |
 |---|---|
 | Frontend | React, TypeScript, Vite |
-| Backend | Python, FastAPI, Uvicorn |
-| Database | SQLite, SQLAlchemy |
-| Machine learning | PyTorch, torchvision |
+| Backend/API | Python, FastAPI, Uvicorn |
+| Database/ORM | SQLite, SQLAlchemy |
+| Deep learning | PyTorch, torchvision |
 | Image processing | Pillow and project image-processing dependencies |
-| Explainability | Grad-CAM for supported model architectures |
+| Explainability | Grad-CAM for supported architectures |
 | Testing | pytest |
 | Development | VS Code, Node.js, npm, Python virtual environment |
 
-## Architecture
+## 05 · System architecture
 
 ```mermaid
-flowchart TD
-    U[User] --> FE[React and TypeScript frontend]
-    FE -->|HTTP API| API[FastAPI backend]
-    API --> AUTH[Authentication]
-    API --> DB[(SQLite database)]
-    API --> IMG[Image validation and preprocessing]
-    IMG --> ROUTER[Modality routing]
-    ROUTER --> X[X-ray inference: DenseNet121]
-    ROUTER --> M[MRI inference: ResNet18]
-    X --> G[Grad-CAM explainability]
-    M --> G
-    X --> R[Analysis and scan records]
-    M --> R
-    G --> R
-    R --> DB
-    API --> PDF[Report generation]
-    API --> FE
+flowchart TB
+    USER([Research user])
+    subgraph CLIENT[Frontend]
+      UI[React + TypeScript + Vite]
+    end
+    subgraph SERVER[FastAPI backend]
+      API[REST API]
+      AUTH[Authentication]
+      VALIDATE[Image validation and preprocessing]
+      ROUTER[Modality routing]
+      XRAY[Chest X-ray inference<br/>DenseNet121]
+      MRI[Brain MRI inference<br/>ResNet18]
+      XAI[Grad-CAM visualization]
+      REPORT[Report generation]
+    end
+    DB[(SQLite database)]
+    USER --> UI
+    UI <-->|HTTP requests| API
+    API --> AUTH
+    API --> VALIDATE --> ROUTER
+    ROUTER --> XRAY
+    ROUTER --> MRI
+    XRAY --> XAI
+    MRI --> XAI
+    API --> REPORT
+    API <--> DB
+    XRAY --> DB
+    MRI --> DB
+    XAI --> DB
 ```
 
-## Project structure
-
-Representative structure based on the current project layout; retain any additional files already present in your repository.
+## 06 · Repository layout
 
 ```text
 RadiaSense/
@@ -150,17 +219,17 @@ RadiaSense/
 └── README.md
 ```
 
-## Requirements
+This is a representative structure. Keep additional files already present in your working project.
 
-- Windows 10/11, Linux, or macOS.
-- Python 3.11 recommended for the current development environment.
-- Node.js and npm.
-- Git (optional).
-- Disk space for datasets, checkpoints, uploaded images, and generated outputs.
+## <a id="getting-started"></a>07 · Getting started
 
-Use the dependency files already present in the repository. Do not create or install a second dependency set blindly.
+### Prerequisites
 
-## Installation
+- Windows 10/11, Linux, or macOS
+- Python 3.11 recommended for the current development environment
+- Node.js and npm
+- Git (optional)
+- Sufficient disk space for datasets, checkpoints, uploads, and generated outputs
 
 ### 1. Open the project
 
@@ -169,18 +238,18 @@ git clone <YOUR_REPOSITORY_URL>
 cd RadiaSense
 ```
 
-If the project is already on your computer, open its existing folder in VS Code.
+If the project is already on your computer, open the existing project folder in VS Code.
 
 ### 2. Create and activate the Python environment
 
-From the project root:
+Run from the project root:
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks activation in the current terminal:
+If PowerShell blocks activation in the current terminal session:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -199,11 +268,11 @@ If `requirements.txt` is in the project root:
 python -m pip install -r requirements.txt
 ```
 
-If the dependency file is located elsewhere, use its actual path.
+If the dependency file is in another directory, use its actual path. Use the dependency files already in your repository.
 
 ### 4. Install frontend dependencies
 
-**Important:** the frontend `package.json` is inside `frontend`, not the project root.
+> **Important:** In the current project layout, `package.json` is inside `frontend`, not the project root.
 
 ```powershell
 cd frontend
@@ -211,11 +280,12 @@ npm install
 cd ..
 ```
 
-## Run the application
+## 08 · Launch RadiaSense
 
-Run the backend and frontend in two separate PowerShell terminals.
+Start the backend and frontend in **two separate PowerShell terminals**.
 
-### Terminal 1 — Backend
+<details open>
+<summary><strong>Terminal 1 — FastAPI backend</strong></summary>
 
 From the project root:
 
@@ -225,12 +295,15 @@ cd "A:\glowlogics p3\RadiaSense"
 uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
 ```
 
-Wait for the backend startup-complete message.
+Wait for the application startup-complete message.
 
 - API documentation: `http://127.0.0.1:8000/docs`
 - Health endpoint, if enabled: `http://127.0.0.1:8000/health`
 
-### Terminal 2 — Frontend
+</details>
+
+<details open>
+<summary><strong>Terminal 2 — React/Vite frontend</strong></summary>
 
 Open a second PowerShell terminal:
 
@@ -239,38 +312,38 @@ cd "A:\glowlogics p3\RadiaSense\frontend"
 npm run dev
 ```
 
-Open the local URL printed by Vite. In the current development setup:
+Open the URL printed by Vite. In the current development environment:
 
 `http://localhost:5173`
 
 To create a production build:
 
 ```powershell
-cd "A:\glowlogics p3\RadiaSense\frontend"
 npm run build
 ```
 
-Do not run `npm run dev` from the project root unless a root-level `package.json` has deliberately been added.
+Run the build command from the `frontend` directory. Do not run `npm run dev` from the project root unless a root-level `package.json` has deliberately been added.
 
-## Using RadiaSense
+</details>
+
+## 09 · Typical workflow
 
 1. Start the backend and frontend.
 2. Sign in with an account configured in the local database.
-3. Open **New Scan**.
-4. Select the correct modality: Chest X-ray or Brain MRI.
-5. Choose an image file supported by the application.
-6. If required, enter a pseudonymous reference. Do not enter patient names, phone numbers, addresses, or other direct identifiers.
-7. Submit the scan and wait for the backend response.
-8. Open **Scan History** to locate the stored scan.
-9. Review available analysis results and reports.
-10. Open **Explainability**, enter the scan ID, and select **Generate view** if the active model supports Grad-CAM.
-11. Treat all outputs as experimental and obtain qualified human review.
+3. Open **New Scan** and select the correct modality.
+4. Choose an image file supported by the application.
+5. Use a pseudonymous reference if required; never enter direct patient identifiers.
+6. Submit the scan and wait for the backend response.
+7. Open **Scan History** to locate the stored record.
+8. Review available analysis results and reports.
+9. Open **Explainability**, enter the scan ID, and choose **Generate view** when the active model supports Grad-CAM.
+10. Treat all outputs as experimental and obtain qualified human review.
 
-Accepted file formats, size limits, account credentials, and report availability depend on the actual application configuration. Demo records do not necessarily represent successful model inference.
+Accepted file formats, file-size limits, account credentials, and report availability depend on the current application configuration. Demo records do not necessarily represent successful model inference.
 
-## Models and datasets
+## <a id="models--datasets"></a>10 · Models and datasets
 
-### Chest X-ray
+### Chest X-ray — DenseNet121
 
 The X-ray research pipeline uses DenseNet121 with 14 output labels and is associated with the NIH ChestX-ray14 dataset.
 
@@ -295,7 +368,7 @@ Dataset and checkpoint files are stored outside the application repository and a
 
 The documented X-ray experiment used a limited training subset and produced modest evaluation results. These are experimental results, not clinical performance evidence. Re-evaluate using a documented, leakage-aware split before publishing metrics.
 
-### Brain MRI
+### Brain MRI — ResNet18
 
 The MRI implementation uses a ResNet18-based architecture with four configured classes:
 
@@ -316,7 +389,7 @@ A:\RadiaSense_Data\
     └── mri\
 ```
 
-The presence of model and training code does not mean a trained MRI checkpoint is installed or active. The MRI dataset must be obtained, inspected, split, trained, evaluated, and explicitly activated before real MRI inference is available.
+The presence of model and training code does **not** mean a trained MRI checkpoint is installed or active. The MRI dataset must be obtained, inspected, split, trained, evaluated, and explicitly activated before real MRI inference is available.
 
 ### Dataset and model governance
 
@@ -328,7 +401,7 @@ The presence of model and training code does not mean a trained MRI checkpoint i
 - Do not use demo records as evaluation data.
 - Do not activate an unverified checkpoint.
 
-## Explainability
+## <a id="explainability"></a>11 · Explainability with Grad-CAM
 
 The Grad-CAM workflow is intended for supported model architectures:
 
@@ -340,15 +413,15 @@ The Grad-CAM workflow is intended for supported model architectures:
 6. The API returns the visualization and associated metadata.
 7. The frontend displays the original image beside the model overlay.
 
-**Limitations:** Grad-CAM visualizes model activation/sensitivity; it is not a clinical explanation. Highlighted regions can be misleading or unstable and do not prove pathology. Explainability requires a compatible active model. A successful overlay does not validate the model.
+> **Interpretation boundary:** Grad-CAM visualizes model activation/sensitivity; it is not a clinical explanation. Highlighted regions can be misleading or unstable and do not prove pathology. Explainability requires a compatible active model. A successful overlay does not validate the model.
 
-## API documentation
+## 12 · API documentation
 
-FastAPI provides interactive API documentation at:
+FastAPI interactive documentation:
 
 `http://127.0.0.1:8000/docs`
 
-The following routes have been used during development; the running Swagger page is the authoritative source for the current route list and request schemas.
+The following routes have been used during development. The running Swagger page is the authoritative source for the current route list and request schemas.
 
 | Area | Example route |
 |---|---|
@@ -359,26 +432,26 @@ The following routes have been used during development; the running Swagger page
 | Model information | `GET /api/models` |
 | Explainability | `POST /api/explainability/{scan_id}` |
 
-Other scan, analysis, history, and report endpoints may be available in the current backend. Check `/docs` rather than relying on an outdated route list.
+Other scan, analysis, history, and report endpoints may be available in the current backend. Check `/docs` rather than relying on an outdated endpoint list.
 
-## Testing
+## 13 · Testing and verification
 
 ### Backend tests
 
-From the project root with the virtual environment activated:
+From the project root, with the virtual environment activated:
 
 ```powershell
 python -m pytest backend/tests -q
 ```
 
-### Frontend build
+### Frontend production build
 
 ```powershell
 cd frontend
 npm run build
 ```
 
-A successful frontend build confirms compilation and bundling; it does not prove every API or ML workflow works.
+A successful frontend build confirms compilation and bundling; it does not prove every API or machine-learning workflow works.
 
 ### Manual smoke-test checklist
 
@@ -393,7 +466,7 @@ A successful frontend build confirms compilation and bundling; it does not prove
 - [ ] Reports can be previewed or generated where configured.
 - [ ] MRI inference is not represented as available until a trained checkpoint is activated.
 
-## Security and data handling
+## 14 · Security and responsible data handling
 
 - Keep passwords, API keys, and secrets in environment variables or a local `.env` file.
 - Never commit `.env`, private patient data, uploaded clinical images, database files, or model checkpoints without authorization.
@@ -404,7 +477,7 @@ A successful frontend build confirms compilation and bundling; it does not prove
 - Configure CORS, authentication, upload validation, and file-size limits before deployment.
 - Use HTTPS and secure storage for any deployment involving sensitive data.
 
-## Known limitations
+## 15 · Known limitations
 
 - RadiaSense is a prototype and has not been clinically validated.
 - X-ray model performance is experimental and must not be generalized to clinical populations.
@@ -414,19 +487,19 @@ A successful frontend build confirms compilation and bundling; it does not prove
 - Demo-mode dashboard values and seeded records are not evidence of model performance.
 - SQLite and a local development server are intended for prototyping, not automatically for production or regulated clinical use.
 
-## Future improvements
+## 16 · Roadmap
 
-- Complete MRI dataset inspection, training, and independent evaluation.
-- Add calibration and class-wise performance reporting.
-- Support explicit Grad-CAM target selection and separately retrievable heatmap data.
-- Record model/version provenance with each analysis and report.
-- Strengthen audit logging and role-based access controls.
-- Add automated API and end-to-end frontend tests.
-- Improve accessibility and responsive layouts.
-- Evaluate robustness on external datasets and acquisition settings.
-- Complete formal clinical, security, privacy, and regulatory reviews before any clinical use.
+- [ ] Complete MRI dataset inspection, training, and independent evaluation.
+- [ ] Add calibration and class-wise performance reporting.
+- [ ] Support explicit Grad-CAM target selection and separately retrievable heatmap data.
+- [ ] Record model/version provenance with each analysis and report.
+- [ ] Strengthen audit logging and role-based access controls.
+- [ ] Add automated API and end-to-end frontend tests.
+- [ ] Improve accessibility and responsive layouts.
+- [ ] Evaluate robustness on external datasets and acquisition settings.
+- [ ] Complete formal clinical, security, privacy, and regulatory reviews before any clinical use.
 
-## Contributing
+## 17 · Contributing
 
 1. Create a feature branch.
 2. Keep changes focused and document configuration changes.
@@ -435,6 +508,16 @@ A successful frontend build confirms compilation and bundling; it does not prove
 5. Do not commit datasets, private images, secrets, databases, or model checkpoints.
 6. Submit a pull request describing the changes and test results.
 
-## License
+## 18 · License
 
 Add the licence selected for this repository before public distribution. Verify the licences and usage conditions of all datasets, pretrained weights, libraries, and third-party assets.
+
+---
+
+<div align="center">
+
+**RadiaSense · Imaging Intelligence for Research**
+
+*Built for experimentation in medical imaging AI and explainability.*
+
+</div>
