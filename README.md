@@ -5,7 +5,7 @@
 
 **Explore medical-imaging AI · Review model outputs · Visualize model activations**
 
-<img src="./docs/images/dashboard-overview.webp" alt="RadiaSense dashboard overview" width="100%">
+
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11">
