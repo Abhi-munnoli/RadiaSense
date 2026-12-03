@@ -3,11 +3,9 @@
 # RadiaSense
 ### Explainable AI-Powered Diagnostic Imaging Research Assistant
 
-**Explore medical-imaging AI. Inspect model outputs. Understand model activations.**
+**Explore medical-imaging AI · Review model outputs · Visualize model activations**
 
-<p>
-  <img src="docs/images/dashboard-overview.webp" alt="RadiaSense research dashboard" width="900">
-</p>
+<img src="./docs/images/dashboard-overview.webp" alt="RadiaSense dashboard overview" width="100%">
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11">
@@ -18,14 +16,7 @@
   <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
 </p>
 
-<p>
-  <a href="#overview">Overview</a> •
-  <a href="#features">Features</a> •
-  <a href="#screenshots">Screenshots</a> •
-  <a href="#getting-started">Get Started</a> •
-  <a href="#models--datasets">Models</a> •
-  <a href="#explainability">Explainability</a>
-</p>
+**[Overview](#overview) · [Features](#features) · [Screenshots](#screenshots) · [Setup](#getting-started) · [Models](#models-and-datasets) · [Explainability](#explainability)**
 
 </div>
 
@@ -34,112 +25,69 @@
 
 ---
 
-## <a id="overview"></a>01 · Overview
+## <a id="overview"></a>01 · Project overview
 
 RadiaSense is a research-oriented medical-imaging application for experimenting with AI-assisted analysis of **chest X-ray** and **brain MRI** images. It brings image upload, modality-specific inference components, scan-history management, report workflows, and Grad-CAM visual explainability into one web workspace.
-
-The application is designed to support academic exploration of machine learning and explainable AI—not to replace radiologists or other healthcare professionals.
 
 | Imaging modality | Research task | Model implementation | Current project status |
 |---|---|---|---|
 | **Chest X-ray** | Multi-label prediction across 14 labels | DenseNet121 | Experimental checkpoint and inference pipeline are present |
-| **Brain MRI** | Four-class image classification | ResNet18 | Model/training components are implemented; a trained and activated checkpoint must be verified before real MRI inference |
+| **Brain MRI** | Four-class image classification | ResNet18 | Model/training components are implemented; verify that a trained and activated checkpoint exists before expecting real MRI inference |
 
-## <a id="features"></a>02 · Core capabilities
+The application supports academic exploration and software demonstrations. It has not been clinically validated.
 
-<table>
-<tr>
-<td width="50%" valign="top">
+## <a id="features"></a>02 · Core features
 
-### <img src="https://img.shields.io/badge/01-Workspace-0D6E75?style=flat-square" alt="01"> Research dashboard
-Workspace overview with scan summaries, modality distribution, and recent activity.
-
-### <img src="https://img.shields.io/badge/02-Imaging-0D6E75?style=flat-square" alt="02"> Scan upload
-Upload workflow with modality selection, file validation, and optional pseudonymous reference.
-
-### <img src="https://img.shields.io/badge/03-Models-0D6E75?style=flat-square" alt="03"> AI model workflows
-Separate X-ray and MRI inference components, subject to model/checkpoint availability.
-
-</td>
-<td width="50%" valign="top">
-
-### <img src="https://img.shields.io/badge/04-History-0D6E75?style=flat-square" alt="04"> Scan history
-Search and review stored imaging records with modality and status filters.
-
-### <img src="https://img.shields.io/badge/05-XAI-0D6E75?style=flat-square" alt="05"> Grad-CAM explainability
-Visualize model activation overlays for supported active model architectures.
-
-### <img src="https://img.shields.io/badge/06-Reports-0D6E75?style=flat-square" alt="06"> Reports and profile
-Report listing/preview workflows and authenticated user profile.
-
-</td>
-</tr>
-</table>
+| Feature | Description |
+|---|---|
+| Research dashboard | Workspace summary, scan counts, modality distribution, and recent activity |
+| Scan upload | Imaging upload workflow with modality selection and file validation |
+| X-ray workflow | Experimental DenseNet121-based multi-label inference with 14 output labels |
+| MRI workflow | ResNet18 model and training components for four configured classes |
+| Scan history | Search and review stored records with modality/status filters |
+| Explainability | Grad-CAM visualization for supported active model architectures |
+| Reports | Report listing, preview, and PDF generation where configured |
+| User profile | Authenticated workspace account information |
 
 Feature availability depends on backend configuration, database state, image availability, and the relevant active model checkpoint.
 
-## <a id="screenshots"></a>03 · Application preview
+## <a id="screenshots"></a>03 · Application screenshots
 
-The screenshots below are captured from the local development application. Dashboard totals and report counts represent records in that development session; they are **not model-performance metrics**.
+All seven application screenshots are embedded directly below. Keep the `docs/images` directory alongside this README in the repository. The images are intentionally not inside collapsed sections, so they are visible when the GitHub README is opened.
 
-<details open>
-<summary><strong>Research dashboard</strong></summary>
-<br>
-<p align="center">
-  <img src="docs/images/dashboard-overview.webp" alt="RadiaSense dashboard overview" width="100%">
-</p>
-<p align="center"><sub>Workspace overview, scan summaries, recent activity and modality insights.</sub></p>
-</details>
+### 3.1 Research dashboard
 
-<details>
-<summary><strong>Recent scan activity and modality distribution</strong></summary>
-<br>
-<p align="center">
-  <img src="docs/images/dashboard-activity-and-modality.webp" alt="Recent scan activity and modality distribution" width="100%">
-</p>
-</details>
+<img src="./docs/images/dashboard-overview.webp" alt="RadiaSense research dashboard showing workspace summary and scan statistics" width="100%">
 
-<details>
-<summary><strong>New scan upload</strong></summary>
-<br>
-<p align="center">
-  <img src="docs/images/new-scan-upload.webp" alt="New scan upload workflow" width="100%">
-</p>
-<p align="center"><sub>Select the imaging modality and provide a pseudonymous reference when needed. Do not upload direct patient identifiers.</sub></p>
-</details>
+### 3.2 Recent scan activity and modality distribution
 
-<details>
-<summary><strong>Scan history</strong></summary>
-<br>
-<p align="center">
-  <img src="docs/images/scan-history.webp" alt="RadiaSense scan history" width="100%">
-</p>
-</details>
+<img src="./docs/images/dashboard-activity-and-modality.webp" alt="Recent scan activity table and X-ray/MRI modality distribution chart" width="100%">
 
-<details>
-<summary><strong>Reports workspace</strong></summary>
-<br>
-<p align="center">
-  <img src="docs/images/reports.webp" alt="RadiaSense reports workspace" width="100%">
-</p>
-</details>
+### 3.3 New scan upload
 
-<details open>
-<summary><strong>Explainability — Grad-CAM</strong></summary>
-<br>
-<p align="center">
-  <img src="docs/images/explainability-gradcam.webp" alt="Original chest X-ray and generated Grad-CAM overlay" width="100%">
-</p>
-<p align="center"><sub>Original image alongside a generated activation overlay. The current API response shown in this capture is a combined overlay, not a separately exposed raw heatmap or structured target-class field.</sub></p>
-</details>
+<img src="./docs/images/new-scan-upload.webp" alt="New scan upload screen with image selection and modality controls" width="100%">
 
-<details>
-<summary><strong>User profile</strong></summary>
-<br>
-<p align="center">
-  <img src="docs/images/user-profile.webp" alt="RadiaSense user profile" width="100%">
-</p>
-</details>
+The upload workflow allows modality selection and an optional pseudonymous reference. Do not upload direct patient identifiers.
+
+### 3.4 Scan history
+
+<img src="./docs/images/scan-history.webp" alt="Scan history table with search, modality, status, and actions" width="100%">
+
+### 3.5 Reports workspace
+
+<img src="./docs/images/reports.webp" alt="Reports page showing generated reports and report preview area" width="100%">
+
+### 3.6 Explainability — Grad-CAM
+
+<img src="./docs/images/explainability-gradcam.webp" alt="Original chest X-ray beside the generated Grad-CAM activation overlay" width="100%">
+
+The captured example displays an X-ray image and its generated DenseNet121 Grad-CAM overlay. The current API response shown in this capture is a combined overlay rather than a separately exposed raw heatmap or structured target-class field.
+
+### 3.7 User profile
+
+<img src="./docs/images/user-profile.webp" alt="RadiaSense authenticated user profile page" width="100%">
+
+**Screenshot note:** Dashboard counts and report totals are records from the captured local development session; they are not model-performance metrics.
 
 ## 04 · Technology stack
 
@@ -188,7 +136,7 @@ flowchart TB
     XAI --> DB
 ```
 
-## 06 · Repository layout
+## 06 · Project structure
 
 ```text
 RadiaSense/
@@ -280,12 +228,11 @@ npm install
 cd ..
 ```
 
-## 08 · Launch RadiaSense
+## 08 · Run the application
 
-Start the backend and frontend in **two separate PowerShell terminals**.
+Run the backend and frontend in **two separate PowerShell terminals**.
 
-<details open>
-<summary><strong>Terminal 1 — FastAPI backend</strong></summary>
+### Terminal 1 — FastAPI backend
 
 From the project root:
 
@@ -300,10 +247,7 @@ Wait for the application startup-complete message.
 - API documentation: `http://127.0.0.1:8000/docs`
 - Health endpoint, if enabled: `http://127.0.0.1:8000/health`
 
-</details>
-
-<details open>
-<summary><strong>Terminal 2 — React/Vite frontend</strong></summary>
+### Terminal 2 — React/Vite frontend
 
 Open a second PowerShell terminal:
 
@@ -316,15 +260,13 @@ Open the URL printed by Vite. In the current development environment:
 
 `http://localhost:5173`
 
-To create a production build:
+To create a production build, run from the `frontend` directory:
 
 ```powershell
 npm run build
 ```
 
-Run the build command from the `frontend` directory. Do not run `npm run dev` from the project root unless a root-level `package.json` has deliberately been added.
-
-</details>
+Do not run `npm run dev` from the project root unless a root-level `package.json` has deliberately been added.
 
 ## 09 · Typical workflow
 
@@ -341,7 +283,7 @@ Run the build command from the `frontend` directory. Do not run `npm run dev` fr
 
 Accepted file formats, file-size limits, account credentials, and report availability depend on the current application configuration. Demo records do not necessarily represent successful model inference.
 
-## <a id="models--datasets"></a>10 · Models and datasets
+## <a id="models-and-datasets"></a>10 · Models and datasets
 
 ### Chest X-ray — DenseNet121
 
